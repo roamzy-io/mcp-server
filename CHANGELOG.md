@@ -5,6 +5,16 @@ All notable changes to `@roamzy/mcp-server` are recorded here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased — prepared 2026-11-29, version to be set at release
+
+Fixes from the 2026-11-29 audit (monorepo `docs/audit-2026-11-29.md`, H1–H8, D3, D6):
+
+- A failed anonymous-session bootstrap (429, network error) is forgotten, so the next tool call tries again; it used to repeat the first error until the client restarted.
+- Reconnect (H5): in anonymous mode `roamzy_me` takes `resume_claim_url` + `resume_msisdn` and reconnects to the same anonymous account (server endpoint `POST /api/v1/anon-session/resume`); a reset connection used to come back as a new, empty account. Wrong attempts count toward the claim link lockout.
+- Error results carry the whole response body: `pending_reservation.pay_url` of `esim_already_reserved`, `intent_id`, and validation details (no more `[object Object]`).
+- Output schemas allow what the API really returns: `msisdn` and `iccid` may be null, `activation` is null until the eSIM is paid. Strict SDK clients no longer drop the result.
+- Texts: topping up an existing eSIM and spending referral earnings are dashboard actions, not API ones; the free first eSIM is not reached by claiming; `lpa_url` is the activation code for manual entry, not a one-tap link; `pay_url` disappears once the order cannot deliver; order statuses `partially_paid`, `expired`, `failed` explained; token limits are set at creation; "lowest rates in the world" dropped from the pitch.
+
 ## 1.6.9 — 2026-09-07
 
 - `roamzy_create_order` and `roamzy_me`: tell the agent about the free first eSIM — a verified account can get its first eSIM on the dashboard with a small real-data credit and no payment, one per person. Scope is explicit: not on the order path, not for anonymous accounts (they qualify after claiming); "try before paying" requests go to the dashboard, not to an order.

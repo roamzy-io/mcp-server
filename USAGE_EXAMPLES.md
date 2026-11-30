@@ -90,18 +90,18 @@ You: How much is left on my Roamzy eSIM?
 Claude: [calls roamzy_list_esims]
 
 Claude: You have 1 active eSIM (2040XXXXXX) with $12.40 USDT balance
-        remaining, last used 2 days ago (Berlin).
+        remaining.
 
 You: Top it up by another $20.
 
 Claude: Top-ups for existing eSIMs are currently done from the web
         dashboard, not via this MCP server. Open
         https://roamzy.io/dashboard/esims and choose your eSIM →
-        Top up. Want me to ask Roamzy support about a roadmap for
-        programmatic top-ups?
+        Top up.
 ```
 
-(Programmatic top-up of existing eSIM is on roadmap.)
+(Topping up an existing eSIM is done on the dashboard; the MCP server and
+the API create new eSIMs only.)
 
 ## Example 4: Recovery — user closed their Claude chat without claiming
 
