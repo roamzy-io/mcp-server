@@ -5,7 +5,7 @@ All notable changes to `@roamzy/mcp-server` are recorded here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased — prepared 2026-11-29, version to be set at release
+## 1.7.0 — 2026-11-30
 
 Fixes from the 2026-11-29 audit (monorepo `docs/audit-2026-11-29.md`, H1–H8, D3, D6):
 

@@ -15446,7 +15446,7 @@ var Server = class extends Protocol {
 };
 
 // src/mcp-core.ts
-var ROAMZY_MCP_VERSION = "1.6.9";
+var ROAMZY_MCP_VERSION = "1.7.0";
 var DEFAULT_USER_AGENT = `roamzy-mcp/${ROAMZY_MCP_VERSION}`;
 var READS = {
   readOnlyHint: true,
